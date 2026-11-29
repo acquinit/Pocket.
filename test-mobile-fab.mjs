@@ -23,4 +23,12 @@ for(const rule of [
  'linear(0, 0.457 16.7%, 0.876 33.3%, 1.008 50%, 1.02 61.1%, 1)',
  'translate(var(--x), var(--y))','58px','rgba(255,255,255,.72)','prefers-reduced-motion'
 ])assert.ok(hasCss(rule),`missing CSS rule ${rule}`);
-console.log('PASS: mobile FAB markup, ARIA, callbacks, and motion styles.');
+
+// Review follow-ups: reachable Monthly bills, focus safety, tab dismissal.
+assert.ok(has("goView('Monthly bills')"),'Monthly bills has no mobile entry point');
+assert.match(component,/const close=\(\)=>\{setFabOpen\(false\);fabRef\.current\?\.focus/,'closing the fan must return focus to the FAB');
+assert.ok(has('fabRef.current?.parentElement?.querySelector'),'opening the fan must focus the first action');
+assert.match(component,/onClick=\{\(\)=>\{setFabOpen\(false\);t\.onClick\(\)\}\}/,'tab taps must dismiss the fan');
+assert.ok(hasCss('.mobile-nav .mobile-tab.active{background:none;box-shadow:none;color:var(--teal);border-radius:12px}'),'active tab radius leaks from an earlier stylesheet');
+assert.ok(hasCss('.mobile-bills-link{display:none}'),'monthly bills link must be desktop-hidden');
+console.log('PASS: mobile FAB markup, ARIA, focus, callbacks, and motion styles.');
